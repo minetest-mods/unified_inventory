@@ -341,7 +341,11 @@ load_home()
 
 function ui.set_home(player, pos)
 	local player_name = player:get_player_name()
-	ui.home_pos[player_name] = vector.round(pos)
+	local home = vector.round(pos)
+	-- Feet on top of a full node are at n.5. Always round that up: vector.round
+	-- rounds it down for negative Y, i.e. into the floor, and the player falls through.
+	home.y = math.floor(pos.y + 0.51)
+	ui.home_pos[player_name] = home
 
 	-- save the home data from the table to the file
 	local output = io.open(ui.home_filename, "w")
