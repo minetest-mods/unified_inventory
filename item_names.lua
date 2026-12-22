@@ -7,6 +7,10 @@ local max_length = tonumber(core.settings:get("unified_inventory_max_item_name_l
 
 local function add_item_name_hud(player)
 	local player_name = player:get_player_name()
+	if player_name == "" then
+		-- The player might have left in between `core.after(0, ...)` and this function!
+		return
+	end
 	local off = {x=0, y=-65}
 	if hudbars_mod then
 		-- Assume no alignment (2 per line)
